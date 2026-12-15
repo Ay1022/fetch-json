@@ -12,3 +12,9 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+fetch(API + "/users")
+    .then(response => response.json())
+    .then(users => {
+        console.log(users.length);
+    });
+    

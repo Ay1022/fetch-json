@@ -12,3 +12,16 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+fetch(API + "/posts?_limit=10")
+    .then(response => response.json())
+    .then(posts =>{
+        const shortestPosts = posts.reduce((shortests , current)=>{
+            if (current.title.length < shortests.title.length){
+                return current;
+            }else{
+                return shortests;
+            }
+        });
+        console.log(shortestPosts.title)
+        console.log(shortestPosts.title.length)
+    })

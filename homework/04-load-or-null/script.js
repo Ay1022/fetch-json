@@ -11,8 +11,37 @@
 
 const urls = [
   "https://jsonplaceholder.typicode.com/posts/1",
-  "https://jsonplaceholder.typicode.com/postz",
+  "https://jsonplaceholder.typicode.com/posts",
   "https://no-such-host.invalid/posts/1",
 ];
 
 // your code
+async function load(url) {
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const data = await response.json();
+    return data;
+
+  } catch (error) {
+    return null;
+  }
+}
+
+async function main() {
+  for (const url of urls) {
+    const result = await load(url);
+
+    if (result !== null) {
+      console.log("Loaded");
+    } else {
+      console.log("Failed");
+    }
+  }
+}
+
+main();

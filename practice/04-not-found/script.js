@@ -13,3 +13,12 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+fetch(API + "/posts/999999")
+    .then(response => {
+        console.log(response.status);
+        console.log(response.ok);
+
+        if (!response.ok) {
+            console.log("Not found");
+        }
+    });

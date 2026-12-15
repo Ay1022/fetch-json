@@ -12,3 +12,12 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+fetch(API + "/posts?userId=2&_limit=3")
+    .then(response => response.json())
+    .then(posts => {
+        console.log(posts.length);
+
+        const allUser2 = posts.every(post => post.userId === 2);
+
+        console.log(allUser2);
+    });

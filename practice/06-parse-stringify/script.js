@@ -16,3 +16,13 @@ const text = '{"name":"Aisha","skills":["HTML","CSS"]}';
 const task = { id: 5, title: "Buy milk", done: false };
 
 // your code
+
+const user = JSON.parse(text);
+
+console.log(user.name);
+console.log(user.skills.length);
+
+const taskText = JSON.stringify(task);
+
+console.log(taskText);
+console.log(typeof taskText);
